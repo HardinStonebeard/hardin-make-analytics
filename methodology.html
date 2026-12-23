@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Методика, термины, ограничения — Советы по хилам</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0e14">
+<style>
+:root{
+  --bg:#0b0e14; --panel:#151c28; --panel2:#1a2333; --border:#2a3547; --border-soft:#222c3c;
+  --text:#e8e4d8; --muted:#9aa4b5; --gold:#e0b354; --gold-soft:#f0d18a;
+  --red:#e06c65; --green:#68c78a;
+  --druid:#ff7c0a; --paladin:#f48cba; --shaman:#4aa3ff; --priest:#f2f2f2;
+  --mage:#58c7f0; --warlock:#a79bff; --warrior:#c99b6d; --rogue:#f2e56b; --hunter:#aad372;
+  --deathknight:#e05263; --monk:#54d6a0; --demonhunter:#b06be0; --evoker:#55b8a0; --neutral:#e0b354;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(1100px 560px at 12% -8%, rgba(224,179,84,.13), transparent 62%),
+    radial-gradient(900px 520px at 100% 0%, rgba(74,163,255,.10), transparent 58%),
+    linear-gradient(180deg,#0b0e14 0%,#0e131c 55%,#090c12 100%);
+  color:var(--text);
+  font-family:"Segoe UI","Trebuchet MS",Tahoma,Arial,sans-serif;
+  font-size:16px; line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+.page{max-width:1240px;margin:0 auto;padding:34px 22px 64px}
+.icon{width:18px;height:18px;vertical-align:-3px;margin-right:6px;border-radius:3px;border:1px solid rgba(255,255,255,.22);box-shadow:0 1px 4px rgba(0,0,0,.55);display:inline-block;background:#0b0e14;object-fit:cover}
+code{font-family:Consolas,"Cascadia Mono",monospace;font-size:.88em;background:rgba(224,179,84,.12);border:1px solid rgba(224,179,84,.28);color:#f0d18a;padding:1px 6px;border-radius:5px;white-space:nowrap}
+.hero{position:relative;padding:30px 32px 26px;margin-bottom:22px;border:1px solid rgba(224,179,84,.35);border-radius:16px;background:linear-gradient(135deg,rgba(38,32,22,.95) 0%,rgba(22,28,40,.96) 55%,rgba(16,21,31,.96) 100%);box-shadow:0 18px 48px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.05);overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(700px 220px at 0% 0%,rgba(224,179,84,.18),transparent 65%);pointer-events:none}
+.hero>*{position:relative}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:8px}
+h1{font-size:clamp(25px,3.6vw,38px);line-height:1.15;margin:0 0 14px;color:#f5e7c4;font-weight:700;letter-spacing:.01em}
+.hero-meta{color:#c9d0dc;font-size:14.5px;margin:6px 0 0}
+.card{background:linear-gradient(180deg,rgba(26,35,51,.92),rgba(18,24,36,.92));border:1px solid var(--border);border-radius:14px;padding:24px 26px;margin:20px 0;box-shadow:0 14px 34px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.03)}
+.howto{border-color:var(--border-soft);background:linear-gradient(180deg,rgba(20,27,40,.88),rgba(15,20,30,.88))}
+.howto-title{font-size:16px;color:var(--gold-soft);margin:0 0 10px;letter-spacing:.04em;text-transform:uppercase}
+.howto .bullet-list{display:grid;gap:8px;margin:0}
+.howto .bullet-list li{color:#b9c2d0;font-size:14px}
+.howto .bullet-list li:before{border-radius:50%;transform:none;width:6px;height:6px;background:var(--gold);opacity:.75}
+.section-title{font-size:22px;margin:0 0 14px;color:#f4e6c0;font-weight:700}
+.table-wrap{overflow-x:auto;border:1px solid var(--border-soft);border-radius:10px;scrollbar-color:#3a4760 #111722;scrollbar-width:thin}
+.table-wrap::-webkit-scrollbar{height:8px}
+.table-wrap::-webkit-scrollbar-track{background:#111722}
+.table-wrap::-webkit-scrollbar-thumb{background:#3a4760;border-radius:8px}
+.data-table{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px}
+.data-table th{background:rgba(224,179,84,.08);color:#e8d6aa;font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.03em;text-align:left;padding:10px 10px;border-bottom:1px solid var(--border);white-space:normal;vertical-align:bottom;line-height:1.3}
+.data-table td{padding:10px 10px;border-bottom:1px solid rgba(42,53,71,.55);vertical-align:middle}
+.data-table tr:last-child td{border-bottom:none}
+.data-table tbody tr:nth-child(even){background:rgba(255,255,255,.018)}
+.data-table tbody tr:hover{background:rgba(224,179,84,.06)}
+.data-table td:first-child{font-weight:600;color:#f1ede2;white-space:nowrap}
+.data-table td:nth-child(2){white-space:nowrap}
+.align-right{text-align:right !important;font-variant-numeric:tabular-nums}
+.align-center{text-align:center !important}
+.healer-card{position:relative;border-left:4px solid var(--class-color,var(--gold));background:linear-gradient(180deg,rgba(26,35,51,.94),rgba(18,24,36,.94))}
+.healer-title{font-size:22px;margin:0 0 14px;color:var(--class-color,var(--gold));font-weight:700;letter-spacing:.01em;display:flex;align-items:center;gap:2px;flex-wrap:wrap;line-height:1.25}
+.healer-title .icon{width:24px;height:24px;margin-right:8px;vertical-align:middle}
+.spec-druid{--class-color:var(--druid)}
+.spec-paladin{--class-color:var(--paladin)}
+.spec-shaman{--class-color:var(--shaman)}
+.spec-priest{--class-color:var(--priest)}
+.spec-mage{--class-color:var(--mage)}
+.spec-warlock{--class-color:var(--warlock)}
+.spec-warrior{--class-color:var(--warrior)}
+.spec-rogue{--class-color:var(--rogue)}
+.spec-hunter{--class-color:var(--hunter)}
+.spec-deathknight{--class-color:var(--deathknight)}
+.spec-monk{--class-color:var(--monk)}
+.spec-demonhunter{--class-color:var(--demonhunter)}
+.spec-evoker{--class-color:var(--evoker)}
+.spec-neutral{--class-color:var(--neutral)}
+.rl-card{border-left:4px solid var(--gold);background:linear-gradient(180deg,rgba(30,35,46,.96),rgba(18,24,36,.95))}
+.rl-title{color:#f4e6c0}
+.rl-card p{color:#d7dde7;margin:10px 0}
+.rl-card strong{color:#f4e6c0}
+.rl-card .advice-list li{background:rgba(224,179,84,.04);border-color:rgba(224,179,84,.2)}
+.healer-card p{margin:10px 0;color:#d7dde7}
+.healer-card strong{color:#f4e6c0;font-weight:600}
+.healer-card p:nth-of-type(1){font-size:15.5px}
+.bullet-list{margin:8px 0 14px;padding:0;list-style:none;display:grid;gap:7px}
+.bullet-list li{position:relative;padding-left:18px;color:#d5dbe5}
+.bullet-list li:before{content:"";position:absolute;left:2px;top:.68em;width:6px;height:6px;transform:rotate(45deg);background:var(--gold);opacity:.65}
+.danger-list li:before{background:var(--red);opacity:.85}
+.ability-list li{color:#e3e8f0}
+.advice-list{margin:10px 0 0;padding:0;list-style:none;counter-reset:advice;display:grid;gap:10px}
+.advice-list li{counter-increment:advice;position:relative;padding:11px 14px 11px 50px;background:rgba(255,255,255,.025);border:1px solid rgba(42,53,71,.7);border-radius:10px;color:#dce2ec}
+.advice-list li:before{content:counter(advice);position:absolute;left:13px;top:11px;width:25px;height:25px;border-radius:50%;background:rgba(224,179,84,.16);border:1px solid rgba(224,179,84,.45);color:#f0d18a;font-weight:700;font-size:12.5px;display:flex;align-items:center;justify-content:center;line-height:1}
+.advice-list strong{color:#f4e6c0;font-weight:600}
+.limitations{color:#9aa4b5;font-size:13.5px;border-color:var(--border-soft);background:rgba(13,18,26,.75);box-shadow:none}
+.limitations p{margin:0}
+.limitations strong{color:#c8d0dd}
+/* collapsible top-level cards (details/summary, no JS) */
+details.card{display:block}
+details.card>summary{cursor:pointer;list-style:none;user-select:none;-webkit-user-select:none}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::marker{content:""}
+details.card>summary::before{content:"▸";display:inline-block;width:1em;margin-right:8px;color:var(--gold);font-size:.82em;font-weight:700;vertical-align:middle}
+details.card[open]>summary::before{content:"▾"}
+details.healer-card>summary::before{margin-right:4px}
+details.card>summary:hover{filter:brightness(1.08)}
+details.card:not([open])>summary{margin-bottom:0}
+details.card>summary .icon{pointer-events:none}
+details.card>summary .card-summary{display:block;flex-basis:100%;width:100%;margin-top:4px;font-size:13px;font-weight:400;line-height:1.4;letter-spacing:0;text-transform:none;color:#9aa4b5}
+.good{color:#68c78a;font-weight:600}
+.bad{color:#e06c65;font-weight:600}
+.warn{color:#e0b354;font-weight:600}
+.muted{color:#9aa4b5;font-weight:400}
+@media (max-width:760px){
+  .page{padding:18px 12px 40px}
+  .card{padding:18px 16px}
+  .hero{padding:22px 18px}
+  h1{font-size:26px}
+  .healer-title{font-size:19px}
+  .data-table{font-size:13px}
+  .data-table th,.data-table td{padding:9px 10px}
+}
+@page{size:A4;margin:0}
+@media print{
+  html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html,body{background:#0b0e14 !important;color:var(--text)}
+  body{margin:0;font-size:14.5px;line-height:1.55}
+  .page{max-width:none;min-height:100vh;padding:12px 12px 16px}
+  .hero{padding:20px 22px 16px;break-inside:avoid;page-break-inside:avoid}
+  .card{padding:14px 16px;margin:10px 0;box-shadow:none}
+  .hero,.summary-card,.rl-card,.limitations,.healer-card{break-inside:avoid;page-break-inside:avoid}
+  .healer-title{font-size:19px;margin:0 0 10px}
+  .healer-card p{margin:7px 0}
+  .bullet-list{gap:5px;margin:6px 0 10px}
+  .advice-list{gap:8px;margin:8px 0 0}
+  .advice-list li{padding:9px 12px 9px 46px}
+  .advice-list li:before{top:9px;left:11px}
+  .table-wrap{overflow:visible}
+  .data-table{font-size:10px}
+  .data-table th{font-size:8.5px;letter-spacing:0;padding:6px 4px;white-space:normal;line-height:1.25}
+  .data-table td{padding:6px 4px;white-space:normal}
+  .data-table td:first-child,.data-table td:nth-child(2){white-space:normal}
+  .data-table .icon{width:14px;height:14px;margin-right:3px;vertical-align:-2px}
+  .advice-list li,.bullet-list li{break-inside:avoid;page-break-inside:avoid}
+  .howto{padding:12px 18px}
+  details.card>summary::before{content:none}
+  details.card>summary{cursor:default}
+}
+/* shared top tabs */
+.tabs{max-width:1240px;margin:0 auto;padding:18px 22px 0;display:flex;gap:8px;flex-wrap:wrap}
+.tab{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:10px 10px 0 0;border:1px solid var(--border);border-bottom:none;background:rgba(21,28,40,.72);color:#c9d0dc;text-decoration:none;font-size:14px;font-weight:600;line-height:1.2}
+.tab:hover{color:#f4e6c0;background:rgba(224,179,84,.12);border-color:rgba(224,179,84,.45)}
+.tab.active{color:#f4e6c0;background:linear-gradient(180deg,rgba(30,35,46,.96),rgba(18,24,36,.95));border-color:rgba(224,179,84,.5);cursor:default}
+.tab.active:hover{background:linear-gradient(180deg,rgba(30,35,46,.96),rgba(18,24,36,.95))}
+.tabs + .page{padding-top:18px}
+@media (max-width:760px){.tabs{padding:12px 12px 0}.tab{font-size:13px;padding:8px 12px}}
+@media print{.tabs{display:none}}
+/* shared methodology page */
+.methodology-page .card{margin:16px 0}
+.methodology-page .card>summary{font-size:19px}
+.methodology-page h3{font-size:16px;color:#f0d18a;margin:18px 0 8px;letter-spacing:.02em}
+.methodology-page .limitations{margin-top:16px}
+.methodology-page .bullet-list li{font-size:14.5px}
+.methodology-page .advice-list li{font-size:14.5px}
+</style>
+</head>
+<body>
+<nav class="tabs" aria-label="Разделы сайта"><a class="tab" href="index.html">Отчёты</a><a class="tab active" href="methodology.html">Методика, термины и ограничения</a></nav>
+<main class="page methodology-page">
+<header class="hero">
+<div class="eyebrow">Warcraft Logs · Отчёт по хилам</div>
+<h1>Методика, термины, ограничения</h1>
+<p class="hero-meta">как устроен расчёт, как читать цифры и пороги, что не измеряется логами.</p>
+</header>
+<details class="card howto" open>
+<summary class="section-title">Как читать отчёт</summary>
+<ul class="bullet-list">
+<li><strong>Принцип.</strong> В оценку идут только убийства боссов; треш не учитывается; вайпы справочно. Итогового балла и рейтинга нет: только факты по каждому хилу на своём спеке и сравнение с эталоном того же спека.</li>
+<li><strong>Перцентиль WCL</strong> — сырой HPS против всего пула игроков того же спека на боссе (без поправки на число хилов в рейде); в таблицах — медиана за киллы или значение за бой. &#171;Поднять перцентиль&#187; = поднять эффективный HPS к среднему спека.</li>
+<li><strong>Среднее спека (&#171;Топы&#187;)</strong> — среднее (mean) HPS по выборке топ-логов WCL того же спека на том же боссе с тем же числом хилов, что у нас (минимум 10 боёв на босс &#215; спек; на всех боссах это 5 хилов). С этим эталоном сравниваются HPS, диспелы, оверхил, роль и способности.</li>
+<li><strong>Разница, %</strong> — (наш HPS − топы) / топы &#215; 100; в таблице боссы отсортированы по разнице по возрастанию (худшие сверху). <strong>Оценка</strong> — одно значение: &#171;сильно ниже / ниже / на уровне / выше / сильно выше&#187;.</li>
+<li><strong>Оверхил</strong> — лечение &#171;в пустоту&#187;, когда у цели уже полное здоровье; HPS оно не даёт. Не штрафуется и показывается справочно. В таблицах — наш оверхил и оверхил эталона спека на тех же 5-хиловых боях.</li>
+<li><strong>Оверхил по способностям</strong> — % от всего лечения способности (эффективное + оверхил), ушедший в пустоту. Оверхил способности учитывается как аргумент только при её доле ≥ 5% (доля — &#171;Ты, %&#187; в таблице способностей); для способностей с долей &lt; 5% оверхил не используется как аргумент.</li>
+<li><strong>Куда уходит оверхил</strong> — три причины в сумме дают 100% оверхила: &#171;цель уже долечил другой хил&#187; (твой каст опоздал — не твоя ошибка), &#171;ты сам долил её чуть раньше&#187; (лишний тик или повторный каст поверх своего же хила), &#171;цель была полной&#187; (лечил туда, где урона не было — ошибка таргетинга). Подробный расчёт — в разделе &#171;Как считается „Куда уходит оверхил“&#187;.</li>
+<li><strong>Нехватка маны, %</strong> — средняя доля времени боя, когда у хила меньше 30% маны (по зачтённым киллам). Чем выше, тем чаще в спайках или к концу длинного боя не хватает маны на дорогие заклинания: сигнал к мана-менеджменту (<img class="icon" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCAASABIDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDwe3WMSK06u0OfmKda9O8PafowtY5vDEsM+tPbO23Uc7oGGSxUBdnQcMx79qzr2PQPCenLbT6cdRubu2BfzbjZ5T5/iiHKkdvmzg/hWFqvidTpkWm6PbDT7KSMG4RTueV++5+pX0XoPrzXu0nSw8GpPX5f8PbyOKd6+iTsZE91etcSNK7+YXJfPrnmioPt0/8Az1f86K4/rMf5mdHIuwy5ZmmYsSSTkkmon60UVhiPjkVDZDaKKK5Sz//Z" alt="">&#8288; Innervate, <img class="icon" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCAASABIDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwCp4Y1aw0rwfPYRK80wjiMcd0MxvIV+ck4+VQzE7e+M96Lnxrd3i4uNPttqnIZLfasbYwCzDrjrjBzmqCeENRgW8e0jM8MjeaNzghhjgD34/HtTk0q70+yM98r2dsvLsyEyOxPYDJAJ6fhW8vbKolDZfI82FXCyg5Sa5pfP8CYeLkUBZNB0x3HDMytlj3PWiucm1CJJ5FGlTsFYgHzF55or2PaYbqvzOP8AfdPzX+Zr+Fby6jLRpczLGOiq5AH4VW8Y3dzMDHLcSvGFyFZyR+VFFcbOen/vPzPMfPlAwJX/AO+jRRRXCfRn/9k=" alt="">&#8288; Mana Tide, <img class="icon" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCAASABIDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDxOKKNEycFjycjOPwpzRRuCpGMD72MGhCZYkKnoefY+9KqbVOWGAPTjivrqVOPJGKgnG3l2J0KGwqcEcjiins+5iw7nNFfLThSUnZl3YkZKt8pxn0p0zErySfqaKK9Gj/ubJe5Xooorxyz/9k=" alt="">&#8288; руны, зелья), а не оценка.</li>
+<li><strong>Диспелы/килл</strong> — среднее число снятий за один килл босса (наш / среднее спека за килл). Порога &#171;нормы&#187; нет: пишем &#171;больше/меньше, чем у спека&#187;.</li>
+<li><strong>Роль (танки/рейд/себя)</strong> — доли эффективного лечения; норма — из того же эталона; отклонение по танкам — порог &#177;8 п.п.</li>
+<li><strong>Спайки</strong> — окна сильного урона по рейду (урон ≥ 1,5&#215; медианы за 5 с, минимум 3 с, паузы &lt;3 с склеены); HPS в спайки против HPS вне спайков.</li>
+<li><strong>Разброс HPS (CV)</strong> — коэффициент вариации нормированного HPS (HPS / средний HPS рейда в бою); &#171;нестабилен&#187; при CV ≥ 25% и ≥3 киллов.</li>
+<li><strong>ilvl</strong> — средний уровень предметов; в скобках — средний по рейду.</li>
+</ul>
+</details>
+<details class="card howto" open>
+<summary class="section-title">Как считается &#171;Куда уходит оверхил&#187;</summary>
+<ol class="advice-list">
+<li><strong>Единица учёта — событие Healing с ненулевым <code>overheal</code>.</strong> Для ХоТов WCL отдаёт отдельное событие на каждый тик; у события есть <code>amount</code> (эффективное лечение) и <code>overheal</code> (в пустоту). Оверхил раскладывается по причинам для каждого события отдельно, а не для каста целиком.</li>
+<li><strong>Окно 2 секунды.</strong> Для каждого такого события смотрим назад на 2 с (<code>WindowMs = 2000</code>) на ту же цель в том же бою; учитываются только события Healing хилов из состава отчёта с эффективным лечением (<code>amount &gt; 0</code>).</li>
+<li><strong>Причина:</strong></li>
+</ol>
+<ul class="bullet-list">
+<li>&#171;Цель уже долечил другой хил — каст опоздал&#187; (intercept) — в окне 2 с был эффективный хил другого хила;</li>
+<li>&#171;Ты сам долил её чуть раньше&#187; (own) — других хилов в окне не было, но был твой собственный эффективный хил или сам тик частично эффективен (<code>amount &gt; 0</code>);</li>
+<li>&#171;Цель была полной — лечить было нечего&#187; (other) — за 2 с никто из хилов не лечил цель эффективно и событие целиком ушло в оверхил (<code>amount = 0</code>).</li>
+</ul>
+<ol class="advice-list">
+<li><strong>ХоТ, повешенный на полное ХП.</strong> Тики, попавшие на просевшее ХП, идут в <code>amount</code> (эффективное лечение) и в оверхил не попадают. В &#171;цель была полной&#187; попадает только та часть тика, которая легла на полную цель и за 2 с до неё цель никто из хилов эффективно не долечивал. Момент каста ХоТа не трассируется — классифицируется каждый тик отдельно.</li>
+<li><strong>Доли в таблице &#171;Оверхил: куда уходит&#187;</strong> — распределение всего оверхила хила по трём причинам (в сумме 100%). Оверхил в спайках и вне спайков — отдельный срез того же оверхила.</li>
+<li><strong>Ограничения метода.</strong> Окно 2 с — эвристика, а не точная причина: не учитываются самолечение, абсорбы и лечение не-хилов (вне ростера); тик, оверхилящий из-за того, что он больше недостающего ХП, при отсутствии чужого эффективного хила в окне может попасть в &#171;цель была полной&#187;; чужой эффективный хил в окне по другому поводу может дать &#171;каст опоздал&#187;. Поэтому метка справочная, а сам оверхил не штрафуется.</li>
+</ol>
+</details>
+<details class="card howto" open>
+<summary class="section-title">Пороги (только для кода и методики)</summary>
+<ul class="bullet-list">
+<li><strong>HPS по боссу:</strong> z = (наш HPS − среднее спека) / SD; |z| &lt; 1 — на уровне; 1 ≤ |z| &lt; 2 — ниже/выше; |z| ≥ 2 — сильно ниже/выше. В тексте отчёта z не показывается: в таблице — &#171;Разница, %&#187; и оценка, в итоге — фраза &#171;Ниже топов на N боссах из M, на уровне на K, выше на L&#187; (ниже = &#171;ниже&#187; + &#171;сильно ниже&#187;; нулевые части пропускаются) и три худших босса по оценке, затем по разнице в %.</li>
+<li><strong>Способности:</strong> |Δ| ≥ 8 п.п. — отклонение; иначе &#171;в пределах порога&#187;. В таблице — все способности с |Δ| ≥ 8 п.п. (и топ по доле). Доля способности считается по всем боям эталона (не кастовал = 0), ранги объединены по названию, сумма колонки ≤ 100% (иначе отчёт не выпускается). Способность, чужая для спека, — ошибка данных, а не недобор; пока эти проверки не проходят, задач по способностям нет.</li>
+<li><strong>Оверхил:</strong> Δ ≥ +2 п.п. — выше среднего спека; Δ ≤ −2 п.п. — ниже; иначе &#171;в пределах порога&#187;.</li>
+<li><strong>Роль (танки):</strong> |Δ| ≥ 8 п.п. — отклонение; иначе &#171;в пределах порога&#187;.</li>
+<li><strong>Диспелы:</strong> сравнение &#171;больше/меньше, чем у спека&#187; — без порога.</li>
+<li><strong>Оверхил способности:</strong> аргумент только при доле способности ≥ 5% (доля — &#171;Ты, %&#187;).</li>
+<li><strong>Нехватка маны:</strong> &gt; 30% времени — красный, ≤ 15% — зелёный (подсветка в HTML).</li>
+<li>Слова &#171;в норме&#187; / &#171;в пределах порога&#187; / &#171;на уровне&#187; используются только по этим порогам.</li>
+</ul>
+</details>
+<details class="card howto" open>
+<summary class="section-title">Термины (глоссарий)</summary>
+<ul class="bullet-list">
+<li><strong>Пулл</strong> — одна попытка убить босса: от начала боя до победы или вайпа.</li>
+<li><strong>Килл / вайп</strong> — килл: босс убит; вайп: не убили, бой прерван. В оценку идут только киллы боссов; треш не учитывается, вайпы справочно.</li>
+<li><strong>HPS</strong> — эффективное лечение в секунду.</li>
+<li><strong>Доля лечения (вклад)</strong> — сколько процентов от всего эффективного лечения команды хилов сделал игрок (без оверхила).</li>
+<li><strong>Ниже 25-го перцентиля</strong> — по правилу Wipebot — заметно слабое место; результат выше 25-го перцентиля сам по себе мало доказывает.</li>
+<li><strong>Эталон спека (тот же босс &#215; тот же спек)</strong> — выборка топ-логов WCL того же спека на том же боссе с тем же числом хилов, что у нас (минимум 10 боёв); из неё же — диспелы, оверхил, роль, способности и причина оверхила. Выборка смещена к сильным рейдам.</li>
+<li><strong>Норма роли спека</strong> — средние доли лечения в танков / рейд / себя у выборки WCL того же спека на тех же боссах (по событиям Healing; танки — из playerDetails). Отклонение от нормы на &#177;8 п.п. и больше по танкам отмечается в вердикте; это факт распределения лечения, а не приговор.</li>
+<li><strong>Оверхил относительно среднего спека</strong> — разница в процентных пунктах между нашим агрегированным оверхилом по боссам и средним оверхилом того же спека на тех же боссах.</li>
+<li><strong>HPS на диспел</strong> — HPS / число диспелов. У спека на боссе — среднее HPS / среднее диспелов, у нашего хила — его HPS / его диспелы. Чем меньше, тем &#171;дороже&#187; диспелы. Считается только там, где у хила ≥ 3 диспелов и среднее диспелов спека ≥ 3.</li>
+<li><strong>Диспелы (союзники / враги)</strong> — снятие эффектов, где источник — хилер. &#171;Союзники&#187; — снятые вредные эффекты с игроков, &#171;враги&#187; — снятые баффы с врагов. В минуту — суммарно за киллы, делённое на их длительность.</li>
+<li><strong>Кого лечил (танки / рейд / себя)</strong> — доли эффективного лечения по целям: в танков, в остальной рейд и в себя (среднее по киллам). Показывает роль в рейде, а не оценку &#171;правильно/неправильно&#187;.</li>
+<li><strong>Сигнатурные способности</strong> — профильные заклинания спека; показывается доля лечения ими и топ-3 способности по эффективному лечению; доля &lt; 30% помечается &#171;(!)&#187; как сигнал, что хил играет не свой набор.</li>
+<li><strong>Внешняя мана</strong> — Innervate и Mana Tide (и Shadowfiend, если есть), полученные хилом: Innervate — по баффу на хилере, Mana Tide — по тикам восстановления маны.</li>
+<li><strong>Мана-кулдауны и мана-предметы</strong> — свои касты Innervate, Mana Tide Totem, Shadowfiend и использование мана-предметов (зелья маны, тёмные руны, изумруды и т.п.) за киллы.</li>
+<li><strong>Аптайм (Active %)</strong> — доля времени боя, когда хил был активен (кастует/применяет способности), а не простаивал.</li>
+<li><strong>Выживаемость (Жив %)</strong> — доля киллов, прожитых без смертей; смерти в вайпах не считаются.</li>
+<li><strong>Спайк (Wipebot)</strong> — урон по рейду ≥ 1,5&#215; медианы пулла, усреднённый за 5 с, минимум 3 с; спайки ближе 3 с склеиваются. HPS в спайках / вне спайков — эффективное лечение в эти секунды (и в остальное время) в пересчёте на секунду; доля своего хила в спайках и доля хила рейда в спайках.</li>
+<li><strong>Низкая мана (Wipebot)</strong> — мана ниже 30% максимума; провалы ниже 30%, разделённые меньше чем 15 с, склеиваются. Показывается время под 30%, минимум и мана в конце окна.</li>
+<li><strong>Срез пулла</strong> — для вайпа — момент, когда половина рейда мертва (по событиям Deaths, без боевых ресов); если такого нет — конец пулла.</li>
+<li><strong>Разброс HPS (норм.)</strong> — коэффициент вариации (CV) HPS по киллам, посчитанный по нормированному HPS — доле от среднего HPS хилов рейда в том же бою. Маленький CV — хил играет ровно, большой — то взлёты, то провалы. Метка &#171;(!) нестабилен&#187; при CV ≥ 25% и ≥3 киллов.</li>
+<li><strong>Сравнение внутри спека (HPS)</strong> — если в рейде два хила одного спека, они сравниваются по HPS в одном и том же бою (условия одинаковые): кто выше в каком числе общих киллов.</li>
+<li><strong>Значимость сравнений</strong> — чтобы не принять случайный разброс за разницу в классе: сравнение &#171;выше на N из M&#187; внутри спека проверяется знаковым тестом (p &lt; 0.05), а отличие от среднего спека менее 0.5&#215;SD считается &#171;в пределах шума&#187;.</li>
+<li><strong>Прочие источники</strong> — те, кто лечил, но не является хилом по роли (шэдоу-присты, протопал, аффли-локи и т.п.), плюс лечение хила в бою не в его роли. В оценку не входят.</li>
+<li><strong>points / вызовы API</strong> — лимит WCL API: 1000 points на скользящее окно в 1 час. Кэш по ревизии: повторный запуск без изменений — 1 запрос.</li>
+</ul>
+</details>
+<footer class="card limitations"><p><strong>Ограничения:</strong> выборка каждого отчёта — только киллы боссов (число киллов, вайпов и хилов — в шапке отчёта); треш и вайпы в оценку не идут. Эталон способностей, роли, оверхила и HPS — по выборке WCL на тех же боссах с тем же числом хилов (минимум 10 боёв на босс &#215; спек; если таких боёв меньше, берётся ближайшее число хилов с пометкой). Часть просадок HPS может иметь причины вне логов (назначения, состав) — они в данных не измеряются, поэтому причинные выводы не делаются; гипотезы в отчётах помечены &#171;возможно&#187;. Перцентиль WCL — только сырой HPS и не измеряет полезность (диспелы, аптайм, танк-хил). Оверхил не штрафуется; его разложение по причинам — справочная эвристика с окном 2 с (см. &#171;Как считается „Куда уходит оверхил“&#187;). Средние и выводы сверяются с таблицами.</p></footer>
+</main>
+</body>
+</html>
